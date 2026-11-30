@@ -107,6 +107,17 @@ Gotchas learned live:
   from Intune + Entra; key recovered via Graph. Follow-up: after unlock,
   re-enroll/re-escrow so the key maps to a live device.
 
+## Device lookup by serial number (2026-11-30)
+
+Serials are not searchable in the Intune/Entra portals by name — use Graph.
+`find-device-by-serial.py <serial>` (plain python3 stdlib, device-code flow,
+scopes `DeviceManagementManagedDevices.Read.All` + `Device.Read.All`) matches
+Intune `managedDevices.serialNumber` first, then scans Entra device
+`physicalIds` (where Autopilot serials live). Verified live: serial
+`0F00WU222443FB` → `NBEIQUE-SURF5` (Surface Laptop 5, Nicolas Beique).
+Gotcha: URL-encode the `$filter` query string — raw spaces in `eq '...'`
+crash urllib on macOS python 3.9.
+
 ## Hard-won rules
 
 - **ONE owner per CSP area.** Never let a Device restrictions template profile
