@@ -186,6 +186,18 @@ Note: `gam resources all ...` is NOT valid — pass the comma-separated resource
 
 Granted 2026-11-06: **csanderson@helcim.com = editor ("Make changes to events") on all 15 resource calendars** (request: be able to shuffle rooms for interviews/onboardings). How she uses it: add the room calendars via Calendar → Other calendars → Browse resources; with editor rights she can open any booked room event, remove/swap the room, or create bookings directly on a room calendar.
 
+**Moving a room booking via GAM7 (verified 2026-12-01, Glacier cleared for DR test):** edit the event on the ORGANIZER's calendar, not the room's. Resource calendar event copies are NOT writable via API — both `gam calendar <resourceEmail> update events ...` and `gam user X update events <resourceEmail> ...` return `Forbidden`, even with an owner ACL on the resource calendar. Working recipe (single instance of a recurring event):
+
+```bash
+gam calendar <organizer@helcim.com> update events id <seriesId>_20261209T150000Z \
+  removeresource <oldResourceId> resource <newResourceId> sendupdates all
+```
+
+- Patching an instance ID that isn't detached yet creates a clean exception (verified post-ABT) as long as the instance ID matches the post-switch expansion (timezone-safe). The old room's copy flips to `cancelled` within ~1 min; the tombstone shows a 1999 placeholder date — confirm by re-printing the old room's events for the day. The new room accepts if free. Verify BOTH room calendars after.
+- Resource numeric IDs needed for `resource`/`removeresource`: Glacier=17660853613, Pepper=16576866467, Lemonade=5717040735, Midnight=5893587319, Grape=5995021576. Floors: 3rd floor ("Meeting Area-3-Third Floor") = Pepper + Glacier ONLY; 4th floor = Lemonade/Midnight/Grape.
+- **EXDATE tombstones existing overrides:** adding `EXDATE:<date>Z` to a master's recurrence for a date that already has a detached override (someone edited "this event only") CANCELS the override, wiping that occurrence from everyone's calendar (observed 2026-12-01: SLT Finance Dec-9 "this event only" exception died when the ghost fix added EXDATE to the master). The override cannot be revived — recreate the occurrence as a NEW standalone event (`gam calendar <organizer> create event ... attendee ... googlemeet sendupdates all`) with the same time/location text/attendees. Goal: ghost hold gone from room + occurrence still on calendars.
+- Ghost-hold fix pattern (room shows event confirmed after organizer already moved an instance): add EXDATE to the master on the ORGANIZER's calendar (`gam calendar <organizer> update events id <seriesId> recurrence "RRULE:<unchanged>" recurrence "EXDATE:<occurrenceDate>Z" sendupdates none`), then re-create the intended standalone. Don't fight the room copy directly.
+
 **Cutting an account off Chat (verified 2026-11-06)** Chat service status is Admin-console only (Apps → Google Workspace → Google Chat → Service status), settable per OU — GAM cannot toggle it. Pattern used for `design@helcim.com`: created OU `/Helcim Service Accounts/Chat Disabled` ("Chat Disabled" = service accounts with Chat turned off; do NOT move humans there), moved the account with `gam create org` + `gam update user <user> ou ...`, then set Google Chat Service status = OFF for that OU in the console. Effect: account can't sign in to Chat, disappears from the Chat picker, and new messages to it are refused; existing DM history stays visible to the other party. The parent OU `/Helcim Service Accounts` has 46 accounts incl. functional shared inboxes (help@, success@, finance@) — do NOT turn Chat off OU-wide without confirming nobody signs into those mailboxes directly.
 
 ## Shared Drive folder "not updating for the team, only for the uploader" (diagnosed 2026-11-20)
