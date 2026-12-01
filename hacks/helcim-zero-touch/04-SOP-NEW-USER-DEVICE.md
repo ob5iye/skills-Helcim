@@ -15,7 +15,7 @@
      psso-setpass.sh LOGIN@helcim.com         # generates + sets a compliant password and prints it
      psso-setpass.sh LOGIN@helcim.com "Hand-over1!"   # or set an explicit one
      ```
-     Success = `OK: password set ... (passwordChanged=<today>)`. Fallback raw API set:
+     Success = `OK: password set ... (passwordChanged=<today>)`. **STAGED-user prerequisite (learned 2026-12-01, bcurrie):** HiBob pre-hire pushes land STAGED; `psso-setpass.sh` sets the password fine but its authn self-verify fails `E0000004` (STAGED can NEVER authenticate) and swallows the generated password. Check status FIRST (`GET /users/{login}`): if STAGED, `POST /api/v1/users/{id}/lifecycle/activate?sendEmail=false` (silent, no email), THEN run `psso-setpass.sh` — it verifies and prints the working handover password. Fallback raw API set:
      ```bash
      read -s OKTA_TOKEN   # paste token once (Security → API → Tokens; store in 1Password)
      curl -X POST "https://helcim.okta.com/api/v1/users/LOGIN@helcim.com" \
