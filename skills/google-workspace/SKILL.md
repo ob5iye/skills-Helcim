@@ -133,6 +133,8 @@ Do not assume ITS-838 was commented on or resolved: the work in this session cha
 
 Helcim runs internal Chat bots backed by GCP service accounts (e.g. `dev-payfac-gchat-notifier@development-349015`, role assigned via `aobsiye-admin@`; one exists per app). Investigated a user report that athomasson could add a "Meeseeks" Chat app in Google Chat (New chat → search people/apps) while the admin could not.
 
+**Confirmed app facts (from owner Noah Adams, 2026-12-02): display name "Mr. Meeseeks" (search "meeseeks" misses nothing but note the spaces), GCP project number `161717518101`. Visibility (Chat API → Configuration) restricted to the dev and eng groups while athomasson/vbanderov develop it — do not add IT or broaden visibility without Noah. Pending: service account email + OAuth client ID + exact chat.app scopes from Noah, then add Domain Wide Delegation entry in Admin console (API controls) with those scopes, nothing extra.
+
 Findings and reusable techniques:
 
 - **Chat audit log only covers what exists.** `gam report chat user all <window> events app_added,app_invoked` lists every Chat app ever added/invoked by title + `gcp/<projectNumber>` in `resourceDetails.1`. The tenant's full known app list (6-mo retention, Enterprise Standard): Jira (gcp/1063804824442), Penny (gcp/627158632817, same project as the "Data - Analytics" OAuth clients), Poll, Ask Gemini, Confluence, HubSpot, Google Drive, Figma, Zendesk, Datadog, Frosty (gcp/55642200765, Secret Santa), gen-api (gcp/629097986241), Asana, PagerDuty, Google Chat. If an app was literally never installed before today, this search finds nothing — confirm the install actually happened before concluding absence.
