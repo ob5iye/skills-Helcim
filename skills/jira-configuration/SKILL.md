@@ -163,6 +163,12 @@ Built via guided UI session (Abdi executing, Devin verifying by MCP). Final stat
 
 ## Change history
 
+### 2026-12-01 — `org-admins` group no longer grants the org admin role; assign via user profile
+Admin hub → Directory → Groups → `org-admins` now shows a yellow banner: **"This group no longer grants the organization admin role. Assign and remove the organization admin role directly from a user's profile instead."** Current procedure to make someone an org admin: Directory → **Users** → open the user's profile → **••• (more actions) → Assign org admin role**. Only existing org admins see the option; target must be a managed `@helcim.com` account (Okta-synced). Implications:
+- The `org-admins` group still exists (7 members as of today) and still matters — it's referenced in permission schemes (e.g. PEOPLE Browse Projects) — but it's now purely a permissions group; adding someone to it does NOT grant org admin, and removing them does NOT revoke it. Role changes are per-user via the profile menu only.
+- Current org admins seen on the group page: Abdi Obsiye, Brett Popkey, Brendon Currie (**Invited** Nov 22 — acceptance pending; explains the "Organization admins: 6" tile vs 7 group members), Marcos Morais, Neil Stewart, Praveen Thadakamalla, Zach Udoumoren.
+- Legacy doc path (Settings → Administrators → Add administrators) still referenced in Atlassian support docs; the Users → profile → ••• route is what the centralized-user-management UI presents.
+
 ### 2026-11-25 — Reading JSM form answers via forms API works (ITS-917)
 Longstanding gap (see Environment gotcha) solved. Working recipe with basic auth (`aobsiye@helcim.com` + API token from `~/Documents/Devin/slite-confluence-migration/.env` — the one SETUP.md flags for rotation):
 1. `GET https://helcim.atlassian.net/rest/servicedeskapi/request/{issueId}` → shows only portal-mapped fields (Priority, Manager Approver), NOT form answers. Form UUID lives in issue `customfield_13356` (JSM Forms attachment reference; get it via MCP `getJiraIssue` fields `*all`).
