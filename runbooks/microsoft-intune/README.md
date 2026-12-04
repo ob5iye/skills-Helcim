@@ -143,8 +143,20 @@ to sign in to Microsoft Graph PowerShell?" screen surfaces as AADSTS90135 /
 
 Created 2026-12-04: `adminbcurrie@helcim.com` (Brendon Currie admin account;
 id `0ebbbfd9-fb5c-448b-b124-7f6ec8678779`) with **User Administrator** +
-**Intune Administrator** roles, requested by Abdi. Unlicensed (no free E3
-seats anyway — see License state above); admin roles don't need a license.
+**Intune Administrator** roles, requested by Abdi. Later same day, staged-rollout
+decision by Abdi: also granted **Windows 365 Administrator** + **Azure AD Joined
+Device Local Administrator** via `assign-roles.py`; **Global Reader deliberately
+withheld** (read-everything incl. audit/sign-in logs and role membership — not
+needed for his user/group/device work) and **no Global Administrator**.
+
+`assign-roles.py <upn> "Role" [...]` (same auth pattern, scope
+`RoleManagement.ReadWrite.Directory`): assigns directory roles by display
+name, skipping ones the user already holds.
+
+Entra role-visibility fact (blocks "hide the GA list" plans): there is no way
+to conceal directory role assignments — any tenant user can browse Roles and
+administrators in entra.microsoft.com. Staged onboarding can limit what a new
+admin can DO, not what they can SEE.
 
 ## Hard-won rules
 
