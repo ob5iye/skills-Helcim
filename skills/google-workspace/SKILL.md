@@ -129,6 +129,16 @@ Do not assume ITS-838 was commented on or resolved: the work in this session cha
 - Users who never recorded before Jul 2026 (jhartford, mdelamont) have no `Meet Recordings` folder at all — nothing was deleted.
 - Finding recordings meanwhile: Drive search `type:video` or meeting-title search, the post-meeting email link, or the organizer's `Google Meet` folder.
 
+## Marketing department access model — 2026-12-04 (via Joanna Wynn, tfraser)
+
+Marketing splits **email lists** from **drive access**:
+
+- Email: `marketing-dept@` (dist list; members = five `marketing-<team>-team@` lists + ~3 direct users). Teams: `marketing.ops`, `performance`, `pr.comms`, `product`, `segment`. DL membership grants NO Drive access.
+- Drive **"Marketing - Department"** (`0ANzYLsIrnz6GUk9PVA`) ACLs: organizers edeacon@ + group `ac-marketing-dept@` (organizer); fileOrganizers jkhomenko@, adavid@, nbeique@. No `-reporter@` role lives on this drive — `ac-marketing-dept` itself is organizer, so every nested member effectively gets Manager folder ops.
+- Access chain: `ac-marketing-dept@` ← five `ac-marketing-<team>-reporter@` groups ← `ac-marketing-<team>-developer@` (Team Member) / `ac-marketing-<team>-maintainer@` (Team Lead); `ac-marketing-owner@` nested everywhere.
+- **New Marketer checklist**: add to BOTH `marketing-<team>-team@` (email) AND `ac-marketing-<team>-developer@` (drive). Missing the ac chain = "shared drive not found" for that user (verified 2026-12-04: tfraser@ was in marketing-dept@ + demgen@ only; fixed with `ac-marketing-segment-developer@` + `marketing-segment-team@`, per Joanna Wynn ask; verified `gam user tfraser@ info teamdrive <id>` resolves, role organizer).
+- GAM7 gotcha: `gam print shareddriveacls id <driveId>` = "Invalid argument"; use `matchname "^Marketing - Department$"`.
+
 ## MX Support (Merchant Experience) onboarding profile — 2026-12-04
 
 Standard Google-side profile for a new **Merchant Support Specialist** (manager normally Anastasia Skosareva). Org fields (department `Merchant Experience`, title, manager) and the 4 base groups (`staff@` dynamic, `gcp_helcim_employees@` / `gcp_kpi_readers@` Okta-pushed, `curricula_sat@`) usually already exist on account creation — verify, don't re-add.
