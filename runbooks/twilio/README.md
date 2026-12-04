@@ -37,6 +37,25 @@ sorted by extension. `workers.csv` is git-ignored because it is a staff roster.
 Underlying call:
 `GET https://taskrouter.twilio.com/v1/Workspaces/{WS}/Workers?PageSize=1000` with Basic auth.
 
+## Queue routing map (verified 2026-12-04 via API)
+
+Chain: phone number → Studio flow → phone-api enqueue (Extension param) →
+TaskRouter workflow → TaskRouter queue (worker `routing.skills`).
+
+- **CPO**: +1 877 850 0607 ("Partners - Card Payment Options") → Studio
+  "CPO Ingress" `FW78fff5efa69779afc46b0334030e5a8a` → subflow "CPO Subflow"
+  `FW6a8b5c4edbc06641a7a619cf9d5024a1` → enqueue + voicemail **Extension 3003** →
+  workflow `WW4476178a922cd172ccc247be116b528f` (`"CPO" IN task.skillsNeeded`) →
+  queue `WQ060329839edd913fbbe1d1bc973e859e` (targets `routing.skills HAS "CPO"`).
+  +1 587 327 9562 ("LOCAL - TEST") also points at CPO Ingress.
+- Queue extensions like 3003 are queue-level (phone-api routing), NOT worker
+  `ext` values — worker extensions stay in the 1135–1413 tracker range.
+- Workspace `WS031a2d888acc44a799eba5dc23429484` queues: Direct to Extension
+  (1==1), TS, MX, Outbound Calling (1==1), Sales, CPO, Success, Credit Risk (1==0).
+- To trace any number: list IncomingPhoneNumbers, read `voice_url` Flow SID,
+  then fetch `https://studio.twilio.com/v2/Flows/{sid}` and follow
+  run-subflow / add-twiml-redirect states.
+
 ## Extension tracker sheet
 
 Google Sheet **"Twillio extensions"** (tab `extensions`):
