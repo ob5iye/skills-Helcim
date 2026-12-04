@@ -129,6 +129,26 @@ Do not assume ITS-838 was commented on or resolved: the work in this session cha
 - Users who never recorded before Jul 2026 (jhartford, mdelamont) have no `Meet Recordings` folder at all — nothing was deleted.
 - Finding recordings meanwhile: Drive search `type:video` or meeting-title search, the post-meeting email link, or the organizer's `Google Meet` folder.
 
+## MX Support (Merchant Experience) onboarding profile — 2026-12-04
+
+Standard Google-side profile for a new **Merchant Support Specialist** (manager normally Anastasia Skosareva). Org fields (department `Merchant Experience`, title, manager) and the 4 base groups (`staff@` dynamic, `gcp_helcim_employees@` / `gcp_kpi_readers@` Okta-pushed, `curricula_sat@`) usually already exist on account creation — verify, don't re-add.
+
+Replicate with GAM (user JSON files):
+
+```bash
+gam update user <email> json file schema.json   # customSchemas only
+for g in ac-mx-dept@helcim.com ac-mx-support-developer@helcim.com ac-mx-support-reporter@helcim.com mx-support-team@helcim.com sendgrid.sso@helcim.com; do gam update group "$g" add member user <email>; done
+```
+
+```json
+{"customSchemas": {
+  "Certent": {"CertentCompanyID": "HELT2P5E9", "CertentRole": "PARTICIPANT"},
+  "Flex_Details": {"Full_Name": "<Full Name>",
+    "Roles": [{"type": "work", "value": "supervisor"}, {"type": "work", "value": "wfo.dashboard_viewer"}]}}}
+```
+
+Notes: Flex_Details `supervisor` + `wfo.dashboard_viewer` is the standard NON-elevated template for the whole MX Support team (verified against asalgania + bsady) — not a personal supervisor grant. `sendgrid.sso@` and the `ac-mx-support-*` groups are static manual adds. Group counts in `gam info user` can lag a few seconds after adds; re-check before declaring a miss. 2026-12-04: applied to lnkwonta@ + pmalhotra@ (new MX Support joins).
+
 ## Finding a private Google Chat app (Meeseeks case — 2026-12-02)
 
 Helcim runs internal Chat bots backed by GCP service accounts (e.g. `dev-payfac-gchat-notifier@development-349015`, role assigned via `aobsiye-admin@`; one exists per app). Investigated a user report that athomasson could add a "Meeseeks" Chat app in Google Chat (New chat → search people/apps) while the admin could not.
