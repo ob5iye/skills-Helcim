@@ -23,7 +23,9 @@ Goal: zero-touch Macs ship with a clean Dock (Finder + System Settings + Safari 
 
 **Jamf API facts (verified 2026-12-04):** URL `https://helcim.jamfcloud.com`; client creds in Keychain `jamf-api-client-id` / `jamf-api-client-secret` (account `jamf`); token = POST /api/oauth/token (60s expiry, re-mint per call batch); profiles = classic `JSSResource/osxconfigurationprofiles` (omit `<category>`/`<site>` from POST body — "No category selected" string = 409 Conflict); uploaded mobileconfig gets re-parsed by Jamf — classic GET returns an empty-PayloadContent shell, verify keys in console or on-device. Smart group `PSSO-Sandbox Enrolled` = id 58.
 
-**STILL OPEN:** wallpaper `.pkg` + deploy policy — pending the PNG file from Abdi; plan = pkgbuild payload at /Library/Desktop Pictures/Helcim.png → JCDS upload → policy (enrollment complete, once per computer) scoped to 58. Console sanity check pending: profile 47 payload visible in Jamf UI.
+**Wallpaper chain DONE (2026-12-04):** source image `/Users/aobsiye/Documents/Helcim-WP/Old.png` (2216x1455) → unsigned pkgbuild pkg `Helcim-Wallpaper.pkg` payload `Helcim.png` → `/Library/Desktop Pictures/` → uploaded to JCDS via `POST /api/v1/jcds/files` (201) → package record **id 20** (classic `JSSResource/packages/id/0`) → Policy **55 "Helcim Wallpaper Deploy (Zero-Touch)"** (enrollment-complete trigger, Once per computer, scope group 58, package 20 Install). Verified readback OK. 
+
+**STILL OPEN:** console sanity check — profile 47 payload visible in Jamf UI (classic API readback returns empty-PayloadContent shell after Jamf re-parses; keys can't be confirmed via API).
 
 Dock-reset script (run as the console user, lives as Jamf script 36):
 
