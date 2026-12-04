@@ -131,6 +131,16 @@ Usage: `python3 create-admin-user.py adminX@helcim.com "Name (Admin)"` — edit
 the `ROLES` list at the top. No PtH/PIM: this grants **permanent active
 roles**, not eligible.
 
+`get-user-permissions.py <upn>` (same auth pattern, scopes `User.Read.All` +
+`RoleManagement.Read.Directory` + `GroupMember.Read.All`): prints an account's
+active directory roles (with scope), group memberships, license count, and
+enabled state. 2026-12-04 baseline: `adminaobsiye@helcim.com` holds Global
+Administrator, Global Reader, User Admin, Intune Admin, Windows 365 Admin,
+Entra-Joined Device Local Admin; groups All Company + Finance; no licenses.
+Device-code UX gotcha: entering the code then dismissing the "Are you trying
+to sign in to Microsoft Graph PowerShell?" screen surfaces as AADSTS90135 /
+"That code didn't work" on resubmit — the user must click Continue.
+
 Created 2026-12-04: `adminbcurrie@helcim.com` (Brendon Currie admin account;
 id `0ebbbfd9-fb5c-448b-b124-7f6ec8678779`) with **User Administrator** +
 **Intune Administrator** roles, requested by Abdi. Unlicensed (no free E3
