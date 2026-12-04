@@ -141,6 +141,9 @@ company-managed software — distinct from MOP **Marketing Ops**, id 12218), BD
 sprints — sprint names/devices seen in summaries, e.g. "Meta Ads - Sprint 21"; admin changes
 today blocked for the team by a board-permissions hack Jason set up, removal pending 2026-11-10).
 
+### SPEND — Helcim Spend (id 13326)
+Company-managed software space, key `SPEND`, Kanban (`gh-kanban-template`), created 2026-12-04 fully via REST API (see change history same date). Lead + project admin: **Lawrence Cabatuando** `712020:6ed942a5-abf1-45fc-a1fd-aa62bfffa46d` (lcabatuando@helcim.com); second admin **Jasmin Bains** `712020:47231744-60d2-4ad3-ae4e-c9d5ca8aa5cb` (jbains@helcim.com). Both in project role `Administrators` (id 10002). Stock issue types only (Task, Sub-task, Story, Bug, Epic); Finance team self-manages from here. Note: a Confluence space `HSPEND` "Helcim Spend" (id 352780440) was created the same day by misreading "space" as Confluence — flagged for deletion/keep decision.
+
 ### 2026-11-05 — ELAV: "Owner Organization is required" blocked all creates (FIXED)
 Miranda could not create Tasks/Questions in ELAV: red banner "Owner Organization is required" with no field to fill. Root cause: on 2026-11-01 we set Required on `customfield_13601` in `ELAV: Field Scheme` but never added the field to any ELAV **screen**, so the create dialog could not render it. Confirmed via `getJiraIssueTypeMetaWithFields` (ELAV Task/Question: 15 fields, no 13601/13602). Fix (UI, Abdi): Project settings → Work items → Screens → expand each of the 3 screen schemes → click screen → bottom "Select Field..." → add Owner Organization + Related Program / Topic. Verified after: Task, Question, Request, Bug, Epic all return 13601 `required: true` (Helcim 14249 / Elavon 14250), 17 fields.
 **Lesson:** "Required on" in a field scheme does NOT put the field on a screen. After marking any field required, run `getJiraIssueTypeMetaWithFields` for each affected type and confirm the field is present. Also test a create from the UI before handing a space over.
@@ -162,6 +165,13 @@ Built via guided UI session (Abdi executing, Devin verifying by MCP). Final stat
 - Credentials learning: the classic API token in skills-Helcim `.env` (`ATLASSIAN_API_TOKEN`, aobsiye identity) authenticates but has near-zero rights: 0 projects visible, ADMINISTER_PROJECTS/ADMINISTER all false. Use it only for anonymous-ish reads; do admin work in UI with Abdi's account or stand up a service account.
 
 ## Change history
+
+### 2026-12-04 — SPEND "Helcim Spend" created fully via REST API (no UI wizard needed)
+First Helcim space created without the creation wizard (ELAV et al. were guided UI sessions). Working recipe with the admin API token (basic auth `aobsiye@helcim.com:<token>`):
+1. `GET /rest/api/3/projectvalidate/key?key=<KEY>` — empty `errors` = key free (also catches reserved words).
+2. `POST /rest/api/3/project` `{key, name, projectTypeKey:"software", projectTemplateKey:"com.pyxis.greenhopper.jira:gh-kanban-template", leadAccountId, assigneeType:"PROJECT_LEAD"}` → returns `{id, key}`. Result is style `classic`, `simplified:false` = company-managed Kanban with stock types (Task/Sub-task/Story/Bug/Epic). Set `leadAccountId` to the requester, NOT Abdi — lead is who gets tagged as owner.
+3. `GET /rest/api/3/project/<KEY>/role` → map; `POST /rest/api/3/project/<id>/role/10002` `{"user":["<accountId>"]}` (one call per user) → space Administrators. Grant response echoes current actors — use it as the verification.
+Permission scheme is whatever default the template ships; the new admins adjust boards/perms/forms themselves. MCP `createJiraIssue`/`editJiraIssue` exist but there is still **no MCP create-project or role-grant tool** — REST only.
 
 ### 2026-12-01 — `org-admins` group no longer grants the org admin role; assign via user profile
 Admin hub → Directory → Groups → `org-admins` now shows a yellow banner: **"This group no longer grants the organization admin role. Assign and remove the organization admin role directly from a user's profile instead."** Current procedure to make someone an org admin: Directory → **Users** → open the user's profile → **••• (more actions) → Assign org admin role**. Only existing org admins see the option; target must be a managed `@helcim.com` account (Okta-synced). Implications:
