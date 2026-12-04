@@ -231,4 +231,6 @@ gam user <mailbox@helcim.com> print delegates   # verify — expect delegationSt
 
 Remove when back: `gam user <mailbox@helcim.com> delete delegate <delegate@helcim.com>`.
 
+**Shared-inbox access = delegates, not groups (2026-12-01):** functional mailboxes like `chargebacks@helcim.com` ("Helcim Chargebacks", OU `/Helcim Service Accounts`) grant access purely via Gmail delegation — no group fronts them. Granting a new person = `gam user chargebacks@helcim.com add delegate <newuser@helcim.com>`, which is how JSM "Editor" role requests on a Gmail inbox should be fulfilled. Added `ihryha@helcim.com` this day; delegate list was mrosa, tlyons, nbeique, cbrown, jschmidt, rfournier, dhume, lcabatuando, jraza + ihryha. When someone leaves, remove them here too — Delegates are invisible in group audits.
+
 Alternatives not used here: admin Gmail routing rule ("Also deliver to" in Apps → Google Workspace → Gmail → Routing) copies every message into the manager's own inbox; user-level Gmail forwarding requires a verification code sent to the destination. Delegation is cleanest for absence cover — mail flow is unchanged and the delegate opens the mailbox from their own account avatar menu.
