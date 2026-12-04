@@ -118,6 +118,24 @@ Intune `managedDevices.serialNumber` first, then scans Entra device
 Gotcha: URL-encode the `$filter` query string — raw spaces in `eq '...'`
 crash urllib on macOS python 3.9.
 
+## Entra user creation + role assignment via Graph (2026-12-04)
+
+`create-admin-user.py` (device-code flow, same public Graph PowerShell client as
+`find-device-by-serial.py`, scopes `User.ReadWrite.All` +
+`RoleManagement.ReadWrite.Directory`): creates a cloud-only Entra user with
+force-password-change, writes the generated initial password to
+`~/Desktop/<nick>-initial-password.txt` (0600, never printed), then assigns
+directory roles by display name. Aborts if the UPN exists.
+
+Usage: `python3 create-admin-user.py adminX@helcim.com "Name (Admin)"` — edit
+the `ROLES` list at the top. No PtH/PIM: this grants **permanent active
+roles**, not eligible.
+
+Created 2026-12-04: `adminbcurrie@helcim.com` (Brendon Currie admin account;
+id `0ebbbfd9-fb5c-448b-b124-7f6ec8678779`) with **User Administrator** +
+**Intune Administrator** roles, requested by Abdi. Unlicensed (no free E3
+seats anyway — see License state above); admin roles don't need a license.
+
 ## Hard-won rules
 
 - **ONE owner per CSP area.** Never let a Device restrictions template profile
