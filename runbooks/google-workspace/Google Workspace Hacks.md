@@ -236,3 +236,17 @@ Remove when back: `gam user <mailbox@helcim.com> delete delegate <delegate@helci
 **Shared-inbox access = delegates, not groups (2026-12-01):** functional mailboxes like `chargebacks@helcim.com` ("Helcim Chargebacks", OU `/Helcim Service Accounts`) grant access purely via Gmail delegation — no group fronts them. Granting a new person = `gam user chargebacks@helcim.com add delegate <newuser@helcim.com>`, which is how JSM "Editor" role requests on a Gmail inbox should be fulfilled. Added `ihryha@helcim.com` this day; delegate list was mrosa, tlyons, nbeique, cbrown, jschmidt, rfournier, dhume, lcabatuando, jraza + ihryha. When someone leaves, remove them here too — Delegates are invisible in group audits.
 
 Alternatives not used here: admin Gmail routing rule ("Also deliver to" in Apps → Google Workspace → Gmail → Routing) copies every message into the manager's own inbox; user-level Gmail forwarding requires a verification code sent to the destination. Delegation is cleanest for absence cover — mail flow is unchanged and the delegate opens the mailbox from their own account avatar menu.
+
+## Diagnosing "alias not receiving mail" (dcardinal-ext case, 2026-12-07)
+
+Complaint: mail to `dcardinal-ext@helcim.com` (alias of `dcardinal@helcim.com`, account created 2026-12-04) "not received", alias confirmed set. Procedure that proved the alias healthy:
+
+```bash
+gam info user <user>                          # confirm alias listed under Email Aliases; not a separate user/group
+gam user <user> show filters                  # 0 filters here; also: show forward (disabled), delegates
+gam user <user> print messages query "to:<alias> in:anywhere"   # includes Spam/Trash — plain Gmail search hides them
+gam user <user> sendemail to <alias> subject "..." message "..."# live delivery test
+gam user <user> print messages query "to:<alias>"               # re-run; plain query (no in:anywhere) proves it landed outside Spam/Trash
+```
+
+Findings: alias correct since account creation, live test delivered to inbox in seconds, and the mailbox had only ever received ONE message to the alias (a calendar invite) → nothing was being delivered and lost; the failure was sender-side (senders mailed the alias before the account existed / cached bad autocomplete / expected mismatch). Key facts: alias mail lands in the SAME inbox as the primary with no visual distinction — offer a filter+label on `to:<alias>` if the user wants it highlighted. GAM cannot read Admin console **Email Log Search** (Reports → Email log search) — if senders claim sent-without-bounce, check a sender+timestamp pair there; also check Apps → Google Workspace → Gmail → Routing/Compliance for rules matching the address. MX for helcim.com points straight at Google (verified `dig MX helcim.com +short`), no inbound gateway in the path.
