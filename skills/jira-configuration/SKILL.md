@@ -485,6 +485,9 @@ plain condition works.
 
 ## Change history (continued)
 
+### 2026-12-08 — MCP addCommentToJiraIssue: internal notes need ROLE visibility, not group
+Adding a JSM internal note via the Atlassian MCP's `commentVisibility` fails with `GROUP_VISIBILITY_SETTING_NOT_ENABLED` ("Group level visibility has been disabled") — group-restricted comments are off tenant-wide. Use role visibility instead: `{"type": "role", "value": "Service Desk Team"}` posts successfully and is invisible to the portal customer (customers hold no project role). Response shows `jsdPublic: true` even with the restriction — that flag is misleading; the role restriction is what governs. Verified on ITS-949 (mention-comment tagging Maria Gonzaga `712020:5fec3103-61cc-459c-8b3c-51046586a139`). Mention syntax in ADF comments: `{"type": "mention", "attrs": {"id": "<accountId>", "text": "@Display Name"}}`. Resolve path on ITS Access Request (+1 Manager Approval) tickets from Unassigned: transition 21 (Assigned → Waiting for support) then 171 (Resolved); watch transition IDs change by status — pull `getTransitionsForJiraIssue` live each time.
+
 ### 2026-09-28 — Remote-Agents service account + PENG/FND added to Product and Engineering category (request from Noah Adams)
 Noah's remote agents needed R/W to all tech-team spaces; he was testing on his personal API token. Whitelist he supplied: TRI, NAW (his test space), PENG, FND, ATL, ALF, NOV, MER, ISTL, COB, AUR, ABA, APL ("ENG" doesn't exist — closest is ECT). Work done:
 1. Verified all keys via `getVisibleJiraProjects`; discovered the existing **"Product and Engineering" project category (id 10000)** already grouped 11 of them (plus PROD, minus PENG/FND/NAW).
