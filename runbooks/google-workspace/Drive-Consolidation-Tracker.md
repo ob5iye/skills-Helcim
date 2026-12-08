@@ -20,8 +20,8 @@ Baselines scanned 2026-11-12 (pre-pilot). Drive IDs pulled from `gam print share
 | 4 | Product | ITSP-121 | `productteam@` (exclude `productbot`) | tbd (confirm with leads) | `ac-product-{owner,maintainer,developer,reporter,dept}` | 🔍 |
 | 5 | Credit Risk Team | ITSP-122 | `ts-credit-team@` | tbd | `ac-ts-creditrisk-{reporter,developer,maintainer}` (owner tier feeds via Trust & Safety drive) | 🔍 |
 | 6 | Trust and Safety | ITSP-122 | `trustandsafety-dept@` | tbd | `ac-tns-fraud-owner`, `ac-ts-dept`, `ac-ts-creditrisk-owner` (all organizers) | 🔍 |
-| 7 | Design - Department | ITSP-123 | `design-dept@` | rferrocasagrande (confirm) | `ac-design-dept`(fileOrganizer), `ac-design-owner`(organizer) | 🔍 |
-| 8 | Design - Asset Library | ITSP-123 | `design-dept@` | same | adds `ac-helcim-team@`(reader, = whole company?) — verify before touching | 🔍 |
+| 7 | Design - Department | ITSP-123 | `design-dept@` | `rferrocasagrande@` (ac-design-owner sole member, confirmed) | ac-design-owner@ removed 2026-12-08; ac-design-dept@ kept per user (7 Product PMs need edit access) | ✅ |
+| 8 | Design - Asset Library | ITSP-123 | `design-dept@` | `rferrocasagrande@` | same; `ac-helcim-team@` reader kept = whole company (~181 users) — decided to leave as-is, revisit staff@ swap later | ✅ |
 | 9 | Development | ITSP-124 | `dev-dept@` | jnewfeld/bpopkey (confirm) | `ac-dev-dept`(fileOrganizer), `aobsiye-admin@`(writer) | 🔍 |
 | 10 | Data & Analytics | ITSP-125 | `data-dept@` | mnar (confirm) | `data-dept@`(fileOrganizer) + 3 direct users | 🔍 nearly flat already |
 | 11 | Marketing - Department | ITSP-126 | `marketing-dept@` | tbd | `ac-marketing-owner`(fileOrganizer), `ac-marketing-dept`(organizer) | 🔍 |
@@ -58,4 +58,4 @@ PCI evidence drives, Board/Legal-sensitive (Helcim Board Data, Series C Diligenc
 ## Open questions to resolve before flatten
 - `ac-design-owner@`, `ac-marketing-owner@`, `ac-mx-owner@` etc. still gate their drives AND sit inside reporter chains; deleting empty groups optional, keep shells until pilot proves out.
 - Ghost ACLs (blank-name fileOrganizer entries from deleted accounts) exist on at least MX - Success; sweep them during each drive's flatten.
-- `ac-helcim-team@` (reader on Design Asset Library): likely "everyone at Helcim" — replacing with `staff@` may be the cleanest equivalent.
+- `ac-helcim-team@` (reader on Design Asset Library): confirmed 2026-12-08 = whole company, 181 unique users manually fed by every dept's `ac-*` chains. User opted to leave it reader on Asset Library; the `staff@` (dynamic, ~194, auto-maintained) swap remains an open cleanup option.

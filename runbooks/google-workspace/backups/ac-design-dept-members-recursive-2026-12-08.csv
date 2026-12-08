@@ -1,0 +1,64 @@
+Getting all Members, Managers, Owners for ac-design-dept@helcim.com
+Got 4 Members, Managers, Owners for ac-design-dept@helcim.com...
+Getting all Members, Managers, Owners for ac-design-brand-reporter@helcim.com
+Got 8 Members, Managers, Owners for ac-design-brand-reporter@helcim.com...
+Getting all Members, Managers, Owners for ac-design-brand-developer@helcim.com
+Got 4 Members, Managers, Owners for ac-design-brand-developer@helcim.com...
+Getting all Members, Managers, Owners for ac-design-brand-maintainer@helcim.com
+Got 1 Member, Manager, Owner for ac-design-brand-maintainer@helcim.com...
+Getting all Members, Managers, Owners for ac-design-owner@helcim.com
+Got 1 Member, Manager, Owner for ac-design-owner@helcim.com...
+Getting all Members, Managers, Owners for ac-design-owner@helcim.com
+Got 1 Member, Manager, Owner for ac-design-owner@helcim.com...
+Getting all Members, Managers, Owners for ac-design-product-reporter@helcim.com
+Got 16 Members, Managers, Owners for ac-design-product-reporter@helcim.com...
+Getting all Members, Managers, Owners for ac-design-owner@helcim.com
+Got 1 Member, Manager, Owner for ac-design-owner@helcim.com...
+Getting all Members, Managers, Owners for ac-design-product-developer@helcim.com
+Got 5 Members, Managers, Owners for ac-design-product-developer@helcim.com...
+Getting all Members, Managers, Owners for ac-design-product-maintainer@helcim.com
+Got 0 Members, Managers, Owners for ac-design-product-maintainer@helcim.com...
+Getting all Members, Managers, Owners for ac-design-systems-reporter@helcim.com
+Got 5 Members, Managers, Owners for ac-design-systems-reporter@helcim.com...
+Getting all Members, Managers, Owners for ac-design-owner@helcim.com
+Got 1 Member, Manager, Owner for ac-design-owner@helcim.com...
+Getting all Members, Managers, Owners for ac-design-systems-developer@helcim.com
+Got 1 Member, Manager, Owner for ac-design-systems-developer@helcim.com...
+Getting all Members, Managers, Owners for ac-design-systems-maintainer@helcim.com
+Got 0 Members, Managers, Owners for ac-design-systems-maintainer@helcim.com...
+group,type,role,id,status,email,level,subgroup
+ac-design-dept@helcim.com,USER,MEMBER,107542133522717011302,ACTIVE,jkhomenko@helcim.com,2,ac-design-brand-developer@helcim.com
+ac-design-dept@helcim.com,USER,MEMBER,115853079785387570247,ACTIVE,msingh@helcim.com,2,ac-design-brand-developer@helcim.com
+ac-design-dept@helcim.com,USER,MEMBER,108307569696173907597,ACTIVE,oklymas@helcim.com,2,ac-design-brand-developer@helcim.com
+ac-design-dept@helcim.com,USER,MEMBER,101670487364642878294,ACTIVE,vryzha@helcim.com,2,ac-design-brand-developer@helcim.com
+ac-design-dept@helcim.com,USER,MEMBER,107131622492300863123,ACTIVE,rferrocasagrande@helcim.com,2,ac-design-brand-maintainer@helcim.com
+ac-design-dept@helcim.com,USER,MEMBER,107131622492300863123,ACTIVE,rferrocasagrande@helcim.com,2,ac-design-owner@helcim.com
+ac-design-dept@helcim.com,USER,MEMBER,107542133522717011302,ACTIVE,jkhomenko@helcim.com,1,ac-design-brand-reporter@helcim.com
+ac-design-dept@helcim.com,USER,MEMBER,115853079785387570247,ACTIVE,msingh@helcim.com,1,ac-design-brand-reporter@helcim.com
+ac-design-dept@helcim.com,USER,MEMBER,108307569696173907597,ACTIVE,oklymas@helcim.com,1,ac-design-brand-reporter@helcim.com
+ac-design-dept@helcim.com,USER,MEMBER,107131622492300863123,ACTIVE,rferrocasagrande@helcim.com,1,ac-design-brand-reporter@helcim.com
+ac-design-dept@helcim.com,USER,MEMBER,101670487364642878294,ACTIVE,vryzha@helcim.com,1,ac-design-brand-reporter@helcim.com
+ac-design-dept@helcim.com,USER,MEMBER,107131622492300863123,ACTIVE,rferrocasagrande@helcim.com,1,ac-design-owner@helcim.com
+ac-design-dept@helcim.com,USER,MEMBER,107131622492300863123,ACTIVE,rferrocasagrande@helcim.com,2,ac-design-owner@helcim.com
+ac-design-dept@helcim.com,USER,MEMBER,107406072027323687276,ACTIVE,dmcarthur@helcim.com,2,ac-design-product-developer@helcim.com
+ac-design-dept@helcim.com,USER,MEMBER,114577687182589147056,ACTIVE,mtiwari@helcim.com,2,ac-design-product-developer@helcim.com
+ac-design-dept@helcim.com,USER,MEMBER,114048786496130303780,ACTIVE,tpham@helcim.com,2,ac-design-product-developer@helcim.com
+ac-design-dept@helcim.com,USER,MEMBER,118216736792523098780,ACTIVE,vzhyhula@helcim.com,2,ac-design-product-developer@helcim.com
+ac-design-dept@helcim.com,USER,MEMBER,116926476719993947302,ACTIVE,ycheng@helcim.com,2,ac-design-product-developer@helcim.com
+ac-design-dept@helcim.com,USER,MEMBER,107510321806041502244,ACTIVE,blokken@helcim.com,1,ac-design-product-reporter@helcim.com
+ac-design-dept@helcim.com,USER,MEMBER,103441728537222208940,ACTIVE,bmattas@helcim.com,1,ac-design-product-reporter@helcim.com
+ac-design-dept@helcim.com,USER,MEMBER,107406072027323687276,ACTIVE,dmcarthur@helcim.com,1,ac-design-product-reporter@helcim.com
+ac-design-dept@helcim.com,USER,MEMBER,110999813535106901399,ACTIVE,hjaiswal@helcim.com,1,ac-design-product-reporter@helcim.com
+ac-design-dept@helcim.com,USER,MEMBER,113333817885552140703,ACTIVE,jbains@helcim.com,1,ac-design-product-reporter@helcim.com
+ac-design-dept@helcim.com,USER,MEMBER,106207345957268016261,ACTIVE,jtaylor@helcim.com,1,ac-design-product-reporter@helcim.com
+ac-design-dept@helcim.com,USER,MEMBER,111438950963910087358,ACTIVE,mkissinger@helcim.com,1,ac-design-product-reporter@helcim.com
+ac-design-dept@helcim.com,USER,MEMBER,114577687182589147056,ACTIVE,mtiwari@helcim.com,1,ac-design-product-reporter@helcim.com
+ac-design-dept@helcim.com,USER,MEMBER,107131622492300863123,ACTIVE,rferrocasagrande@helcim.com,1,ac-design-product-reporter@helcim.com
+ac-design-dept@helcim.com,USER,MEMBER,104020991173965443564,ACTIVE,ssenaratna@helcim.com,1,ac-design-product-reporter@helcim.com
+ac-design-dept@helcim.com,USER,MEMBER,114048786496130303780,ACTIVE,tpham@helcim.com,1,ac-design-product-reporter@helcim.com
+ac-design-dept@helcim.com,USER,MEMBER,118216736792523098780,ACTIVE,vzhyhula@helcim.com,1,ac-design-product-reporter@helcim.com
+ac-design-dept@helcim.com,USER,MEMBER,116926476719993947302,ACTIVE,ycheng@helcim.com,1,ac-design-product-reporter@helcim.com
+ac-design-dept@helcim.com,USER,MEMBER,107131622492300863123,ACTIVE,rferrocasagrande@helcim.com,2,ac-design-owner@helcim.com
+ac-design-dept@helcim.com,USER,MEMBER,108307569696173907597,ACTIVE,oklymas@helcim.com,2,ac-design-systems-developer@helcim.com
+ac-design-dept@helcim.com,USER,MEMBER,108307569696173907597,ACTIVE,oklymas@helcim.com,1,ac-design-systems-reporter@helcim.com
+ac-design-dept@helcim.com,USER,MEMBER,107131622492300863123,ACTIVE,rferrocasagrande@helcim.com,1,ac-design-systems-reporter@helcim.com

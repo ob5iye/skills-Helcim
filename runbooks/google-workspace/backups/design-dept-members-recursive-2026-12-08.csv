@@ -1,0 +1,21 @@
+Getting all Members, Managers, Owners for design-dept@helcim.com
+Got 4 Members, Managers, Owners for design-dept@helcim.com...
+Getting all Members, Managers, Owners for design-brand-team@helcim.com
+Got 4 Members, Managers, Owners for design-brand-team@helcim.com...
+Getting all Members, Managers, Owners for design-product-team@helcim.com
+Got 5 Members, Managers, Owners for design-product-team@helcim.com...
+Getting all Members, Managers, Owners for design-systems-team@helcim.com
+Got 2 Members, Managers, Owners for design-systems-team@helcim.com...
+group,type,role,id,status,email,level,subgroup
+design-dept@helcim.com,USER,MEMBER,107542133522717011302,ACTIVE,jkhomenko@helcim.com,1,design-brand-team@helcim.com
+design-dept@helcim.com,USER,MEMBER,115853079785387570247,ACTIVE,msingh@helcim.com,1,design-brand-team@helcim.com
+design-dept@helcim.com,USER,MEMBER,107131622492300863123,ACTIVE,rferrocasagrande@helcim.com,1,design-brand-team@helcim.com
+design-dept@helcim.com,USER,MEMBER,101670487364642878294,ACTIVE,vryzha@helcim.com,1,design-brand-team@helcim.com
+design-dept@helcim.com,USER,MEMBER,107406072027323687276,ACTIVE,dmcarthur@helcim.com,1,design-product-team@helcim.com
+design-dept@helcim.com,USER,MEMBER,114577687182589147056,ACTIVE,mtiwari@helcim.com,1,design-product-team@helcim.com
+design-dept@helcim.com,USER,MEMBER,114048786496130303780,ACTIVE,tpham@helcim.com,1,design-product-team@helcim.com
+design-dept@helcim.com,USER,MEMBER,118216736792523098780,ACTIVE,vzhyhula@helcim.com,1,design-product-team@helcim.com
+design-dept@helcim.com,USER,MEMBER,116926476719993947302,ACTIVE,ycheng@helcim.com,1,design-product-team@helcim.com
+design-dept@helcim.com,USER,MEMBER,100430341016001523999,ACTIVE,mparker@helcim.com,1,design-systems-team@helcim.com
+design-dept@helcim.com,USER,MEMBER,108307569696173907597,ACTIVE,oklymas@helcim.com,1,design-systems-team@helcim.com
+design-dept@helcim.com,USER,OWNER,107131622492300863123,ACTIVE,rferrocasagrande@helcim.com,0,design-dept@helcim.com
