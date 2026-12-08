@@ -254,6 +254,18 @@ gam create user dcardinal-ext@helcim.com firstname "Dagan" lastname "Cardinal (E
 
 Removed the alias mid-morning 2026-12-08; pre-removal deliveries to the alias (Dec 4 calendar invite, a Confluence invite sent minutes before removal) remain in Dagan's main mailbox history. Temp password handed to Abdi to pass to Dagan verbally — never commit it here.
 
+## Recreating a departed employee's mailbox for portal password recovery (kellergodt case, 2026-12-08)
+
+Tanner Litwin needed the password-reset email for a partnership portal registered years ago under Kyle Ellergodt (`kellergodt@helcim.com`). No such user, alias, or spelling variant existed in the tenant — the account had been fully deleted (deleted-user restore only works within 20 days), so mail to that address was bouncing. Fix = recreate the mailbox with a temp password, hand over for the reset link:
+
+```bash
+gam create user kellergodt@helcim.com firstname "Helcim" lastname "Kellergodt" password "<temp>" changepassword on org "/Okta Disabled"
+```
+
+- First name **`Helcim`** is the service-account convention — required here so the recreated identity does NOT match the `staff@`/`townhall@` dynamic-group rule (`given_name != 'Helcim'`) and get Shared drive / all-staff list access. Verified `Groups: (0)` after creation.
+- Old mail is gone for good — reset links must be RE-TRIGGERED after recreation; anything sent before the mailbox existed bounced at the sender.
+- Verified end-to-end same day: `gam info user` (OU `/Okta Disabled`, `Mailbox is setup: True`, auto-licensed Ent Standard + Cloud Identity Free) + test send from aobsiye@ confirmed in inbox.
+
 ## Diagnosing "alias not receiving mail" (dcardinal-ext case, 2026-12-07)
 
 Complaint: mail to `dcardinal-ext@helcim.com` (alias of `dcardinal@helcim.com`, account created 2026-12-04) "not received", alias confirmed set. Procedure that proved the alias healthy:
