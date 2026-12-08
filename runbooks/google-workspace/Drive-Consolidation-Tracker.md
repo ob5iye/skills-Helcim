@@ -1,6 +1,6 @@
 # Shared Drive Consolidation Tracker
 
-Goal: every department drive ends up as **team newsletter group = Content manager** + **team lead = direct Manager**, and the `ac-*` tier groups get retired. Success team was the pilot (2026-11-12, no complaints). Flattening in progress: Sales done 2026-12-08 (existing direct entries nbeique@/mjunioread@/sdavis@/aobsiye@ intentionally kept at the user's request; tier-group member stripping skipped — revisit whether to empty `ac-mx-sales-*` members in a later pass). Continue down this list.
+Goal: every department drive ends up as **team newsletter group = Content manager** + **team lead = direct Manager**, and the `ac-*` tier groups get retired. Success team was the pilot (2026-11-12, no complaints). Flattening in progress: Sales done 2026-12-08 (existing direct entries nbeique@/mjunioread@/sdavis@/aobsiye@ intentionally kept at the user's request; tier-group member stripping skipped — revisit whether to empty `ac-mx-sales-*` members in a later pass). MX - Support done 2026-12-08 (drive ID `0AK9qfCsjVZJNUk9PVA`; note `restrictions.driveMembersOnly` is True on this drive, unlike Sales). `mx-dept@` removed → sdavis@/ctennant@/kmacgillivray@(exec)/phunter@(susp) + mx-sales/mx-success teams lost Support drive access; offer sdavis@ a direct entry if she asks. `ac-mx-support-{reporter,developer,maintainer}@` tier groups were never on this drive's ACL (still exist with members). Continue down this list.
 
 Baselines scanned 2026-11-12 (pre-pilot). Drive IDs pulled from `gam print shareddrives` / `print shareddriveacls asadmin`.
 
@@ -16,7 +16,7 @@ Baselines scanned 2026-11-12 (pre-pilot). Drive IDs pulled from `gam print share
 |---|---|---|---|---|---|
 | 1 | MX - Success | `mx-success-team@` | `mgonzaga@` | was `ac-mx-success-*`, removed | ✅ |
 | 2 | Sales | ITSP-119 | `mx-sales-team@` | `pmclellan@` (+ kept mjunioread@, nbeique@ organizers) | ac-mx-* ACLs removed 2026-12-08; tier groups kept with members (strip deferred) | ✅ |
-| 3 | MX - Support | ITSP-120 | `mx-support-team@` | askosareva (confirm) | `mx-dept@`(fileOrganizer), `finance-dept@`(fileOrganizer) — odd, review | 🔍 |
+| 3 | MX - Support | ITSP-120 | `mx-support-team@` | `askosareva@` (+ kept mgonzaga/mjunioread/aobsiye/cfinnson/nbeique organizers) | mx-dept@ removed 2026-12-08 (user decision); finance-dept@ kept (user decision) | ✅ |
 | 4 | Product | ITSP-121 | `productteam@` (exclude `productbot`) | tbd (confirm with leads) | `ac-product-{owner,maintainer,developer,reporter,dept}` | 🔍 |
 | 5 | Credit Risk Team | ITSP-122 | `ts-credit-team@` | tbd | `ac-ts-creditrisk-{reporter,developer,maintainer}` (owner tier feeds via Trust & Safety drive) | 🔍 |
 | 6 | Trust and Safety | ITSP-122 | `trustandsafety-dept@` | tbd | `ac-tns-fraud-owner`, `ac-ts-dept`, `ac-ts-creditrisk-owner` (all organizers) | 🔍 |

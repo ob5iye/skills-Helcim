@@ -1,0 +1,11 @@
+group,type,role,id,status,email,level,subgroup
+finance-dept@helcim.com,USER,MEMBER,106111997126976541514,ACTIVE,jjariwala@helcim.com,1,finance-ops-team@helcim.com
+finance-dept@helcim.com,USER,MEMBER,103403390160366988890,ACTIVE,jogunleye@helcim.com,1,finance-ops-team@helcim.com
+finance-dept@helcim.com,USER,MEMBER,114104692315641109620,ACTIVE,nplouffe@helcim.com,1,finance-ops-team@helcim.com
+finance-dept@helcim.com,USER,MEMBER,106672304334154153083,ACTIVE,pmashhadi@helcim.com,1,finance-ops-team@helcim.com
+finance-dept@helcim.com,USER,MEMBER,112274234059223588780,ACTIVE,aperante@helcim.com,1,finance-report-team@helcim.com
+finance-dept@helcim.com,USER,MEMBER,105923845228296861347,ACTIVE,jsu@helcim.com,1,finance-report-team@helcim.com
+finance-dept@helcim.com,USER,MEMBER,116833430165695730197,ACTIVE,mbeas@helcim.com,1,finance-report-team@helcim.com
+finance-dept@helcim.com,USER,MEMBER,113558344877076946756,ACTIVE,tdriscoll@helcim.com,1,finance-report-team@helcim.com
+finance-dept@helcim.com,USER,OWNER,110691053323734769985,ACTIVE,mjunioread@helcim.com,0,finance-dept@helcim.com
+finance-dept@helcim.com,USER,OWNER,102360552614086841763,ACTIVE,nbeique@helcim.com,0,finance-dept@helcim.com
