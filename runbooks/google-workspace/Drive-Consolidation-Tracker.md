@@ -32,7 +32,7 @@ Baselines scanned 2026-11-12 (pre-pilot). Drive IDs pulled from `gam print share
 | 16 | Infrastructure | ITSP-129 | `infrastructureteam@` | tbd | `ac-security-dept`, `ac-it-dept` (both fileOrganizer) — cross-team, review | 🔍 |
 | 17 | Corporate IT | ITSP-129 | `it-dept@` | tbd | `it-dept@`(fileOrganizer) + `ac-it-support-reporter@`(organizer, suspicious) | 🔍 |
 | 18 | Finance | ITSP-130 | `finance-dept@` | tbd | 15 direct users, no group | 🧹 |
-| 19 | Legal | ITSP-131 | `legalteam@` | tbd | 6 direct users, no group | 🧹 |
+| 19 | Legal | ITSP-131 | `legalteam@` | `sdavis@` (user decision 2026-12-08) | 6 direct users kept + legalteam@ added | ✅ |
 | 20 | People and Culture | ITSP-132 | `people.n.culture-dept@` | tbd | 5 direct users, no group | 🧹 |
 | 21 | Partnerships | ITSP-133 | `partnersteam@` | tbd | 11 direct users, no group | 🧹 |
 | 22 | Machine Learning | ITSP-133 | `mlteam@` | tbd | 11 direct users, no group | 🧹 |

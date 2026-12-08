@@ -1,0 +1,4 @@
+group,type,role,id,status,email,level,subgroup
+legalteam@helcim.com,USER,MANAGER,110691053323734769985,ACTIVE,mjunioread@helcim.com,0,legalteam@helcim.com
+legalteam@helcim.com,USER,OWNER,102360552614086841763,ACTIVE,nbeique@helcim.com,0,legalteam@helcim.com
+legalteam@helcim.com,USER,MEMBER,108069700639167305219,ACTIVE,pveilleux@helcim.com,0,legalteam@helcim.com
