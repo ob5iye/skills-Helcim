@@ -237,6 +237,21 @@ Remove when back: `gam user <mailbox@helcim.com> delete delegate <delegate@helci
 
 Alternatives not used here: admin Gmail routing rule ("Also deliver to" in Apps → Google Workspace → Gmail → Routing) copies every message into the manager's own inbox; user-level Gmail forwarding requires a verification code sent to the destination. Delegation is cleanest for absence cover — mail flow is unchanged and the delegate opens the mailbox from their own account avatar menu.
 
+## Converting an alias to a standalone mailbox (dcardinal-ext case, 2026-12-08)
+
+Needed so Dagan Cardinal could log in directly to an `dcardinal-ext@helcim.com` mailbox (e.g. to receive fresh 1Password reset mail). Steps that worked, in order:
+
+```bash
+gam user dcardinal-ext@helcim.com delete alias          # GAM7 syntax: alias ADDRESS as the user arg, bare "delete alias" — "gam user <primary> delete alias <alias>" is REJECTED (Extra argument). Deleting the alias auto-removes its .test-google-a.com non-editable alias too.
+gam create user dcardinal-ext@helcim.com firstname "Dagan" lastname "Cardinal (EXT)" password "<temp>" changepassword on org "/Okta Disabled"
+```
+
+- **`/Okta Disabled`** is the OU for accounts excluded from Okta provisioning (children: `/Okta Disabled/Offboarded`, `/Okta Disabled/Pre-Onboarded`) — put ext/temp/non-Okta accounts there.
+- New users get **Enterprise Standard + Cloud Identity Free auto-licensed** without an explicit `add license` call — but always verify `gam info user` before assuming Gmail will work, and check `Mailbox is setup: True`.
+- Verify the routing flip end-to-end: send a test TO the new address from another user, then confirm `gam user <newuser> print messages query "in:inbox"` shows it AND `gam user <primary> print messages query "to:<alias> in:inbox"` shows nothing new (ignore Sent-folder copies in `in:anywhere` results — the sender's own Sent copy matches `to:` queries).
+
+Removed the alias mid-morning 2026-12-08; pre-removal deliveries to the alias (Dec 4 calendar invite, a Confluence invite sent minutes before removal) remain in Dagan's main mailbox history. Temp password handed to Abdi to pass to Dagan verbally — never commit it here.
+
 ## Diagnosing "alias not receiving mail" (dcardinal-ext case, 2026-12-07)
 
 Complaint: mail to `dcardinal-ext@helcim.com` (alias of `dcardinal@helcim.com`, account created 2026-12-04) "not received", alias confirmed set. Procedure that proved the alias healthy:
