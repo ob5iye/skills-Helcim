@@ -31,7 +31,7 @@ Baselines scanned 2026-11-12 (pre-pilot). Drive IDs pulled from `gam print share
 | 15 | Cybersecurity | ITSP-128 | `cybersecurity_department_mailing_list@` | cfinnson (confirm) | already group-based + 3 direct users | 🔍 nearly flat |
 | 16 | Infrastructure | ITSP-129 | `infrastructureteam@` | tbd | `ac-security-dept`, `ac-it-dept` (both fileOrganizer) — cross-team, review | 🔍 |
 | 17 | Corporate IT | ITSP-129 | `it-dept@` | tbd | `it-dept@`(fileOrganizer) + `ac-it-support-reporter@`(organizer, suspicious) | 🔍 |
-| 18 | Finance | ITSP-130 | `finance-dept@` | tbd | 15 direct users, no group | 🧹 |
+| 18 | Finance | ITSP-130 | `finance-dept@` | tbd | 15 direct users, no group — audit done 2026-12-08 (drive `0AMkXeou_hpzYUk9PVA`; **all 10 finance-dept@ members already have direct entries**, so anchor adds zero net-new; only enrich: bpopkey/mrussell/aobsiye/cfinnson/datapipelines); user aborted the change, revisit later | ⏸ |
 | 19 | Legal | ITSP-131 | `legalteam@` | `sdavis@` (user decision 2026-12-08) | 6 direct users kept + legalteam@ added | ✅ |
 | 20 | People and Culture | ITSP-132 | `people.n.culture-dept@` | tbd | 5 direct users, no group | 🧹 |
 | 21 | Partnerships | ITSP-133 | `partnersteam@` | tbd | 11 direct users, no group | 🧹 |
