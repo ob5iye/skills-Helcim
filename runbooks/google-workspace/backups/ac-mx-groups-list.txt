@@ -1,0 +1,14 @@
+ac-mx-dept@helcim.com
+ac-mx-owner@helcim.com
+ac-mx-sales-developer@helcim.com
+ac-mx-sales-maintainer@helcim.com
+ac-mx-sales-reporter@helcim.com
+ac-mx-success-developer@helcim.com
+ac-mx-success-maintainer@helcim.com
+ac-mx-success-reporter@helcim.com
+ac-mx-support-developer@helcim.com
+ac-mx-support-maintainer@helcim.com
+ac-mx-support-reporter@helcim.com
+ac-mx-training-developer@helcim.com
+ac-mx-training-maintainer@helcim.com
+ac-mx-training-reporter@helcim.com

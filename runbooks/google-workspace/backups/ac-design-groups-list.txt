@@ -1,0 +1,11 @@
+ac-design-brand-developer@helcim.com
+ac-design-brand-maintainer@helcim.com
+ac-design-brand-reporter@helcim.com
+ac-design-dept@helcim.com
+ac-design-owner@helcim.com
+ac-design-product-developer@helcim.com
+ac-design-product-maintainer@helcim.com
+ac-design-product-reporter@helcim.com
+ac-design-systems-developer@helcim.com
+ac-design-systems-maintainer@helcim.com
+ac-design-systems-reporter@helcim.com
