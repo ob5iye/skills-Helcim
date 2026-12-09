@@ -1,0 +1,4 @@
+group,type,role,id,status,email
+ac-mx-success-reporter@helcim.com,GROUP,MEMBER,00qsh70q34zlt0g,ACTIVE,ac-mx-owner@helcim.com
+ac-mx-success-reporter@helcim.com,GROUP,MEMBER,01tuee741apj4l2,ACTIVE,ac-mx-success-developer@helcim.com
+ac-mx-success-reporter@helcim.com,GROUP,MEMBER,02y3w2470zzsn4i,ACTIVE,ac-mx-success-maintainer@helcim.com
